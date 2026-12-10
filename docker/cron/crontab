@@ -1,0 +1,29 @@
+# Schedules mirrored from upstream vercel.json (blog-publish omitted — marketing blog dropped in OSS).
+# Format: m h dom mon dow command
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# sync-drive-knowledge — every 6 hours
+0 */6 * * * /usr/local/bin/run-job.sh /api/cron/sync-drive-knowledge >> /proc/1/fd/1 2>&1
+
+# run-workspace-exports — hourly
+0 * * * * /usr/local/bin/run-job.sh /api/cron/run-workspace-exports >> /proc/1/fd/1 2>&1
+
+# purge-workspace-logs — 03:00 UTC
+0 3 * * * /usr/local/bin/run-job.sh /api/cron/purge-workspace-logs >> /proc/1/fd/1 2>&1
+
+# expire-workspace-seats — :15 past every hour
+15 * * * * /usr/local/bin/run-job.sh /api/cron/expire-workspace-seats >> /proc/1/fd/1 2>&1
+
+# trial-lifecycle — 08:00 UTC
+0 8 * * * /usr/local/bin/run-job.sh /api/cron/trial-lifecycle >> /proc/1/fd/1 2>&1
+
+# purge-expired-plugins — 05:00 UTC
+0 5 * * * /usr/local/bin/run-job.sh /api/cron/purge-expired-plugins >> /proc/1/fd/1 2>&1
+
+# task-reminders — every 5 minutes
+*/5 * * * * /usr/local/bin/run-job.sh /api/cron/task-reminders >> /proc/1/fd/1 2>&1
+
+# ai-credit-period — 00:30 UTC
+30 0 * * * /usr/local/bin/run-job.sh /api/cron/ai-credit-period >> /proc/1/fd/1 2>&1

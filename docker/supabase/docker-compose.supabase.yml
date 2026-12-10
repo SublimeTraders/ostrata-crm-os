@@ -1,0 +1,34 @@
+# Trimmed include stub — NOT a maintained Supabase fork.
+#
+# Ostrata CRM OS v0.1 does not vendor the full Supabase microservice graph.
+# Copy or clone the official stack instead:
+#
+#   https://github.com/supabase/supabase/tree/master/docker
+#
+# Example (after you place an official checkout at ./vendor/supabase-docker):
+#
+#   include:
+#     - path: ./vendor/supabase-docker/docker-compose.yml
+#
+# Or run the official compose file on its own and point Ostrata `external`
+# profile env vars at that stack's Kong URL + JWT keys.
+#
+# This file exists so operators discover the intentional gap instead of a
+# silently broken Auth/Storage compose.
+
+services:
+  supabase-stack-placeholder:
+    image: alpine:3.20
+    profiles: ["bundled"]
+    command:
+      - /bin/sh
+      - -c
+      - |
+        echo "=============================================================="
+        echo " Ostrata CRM OS: full Supabase Auth/Storage is not bundled."
+        echo " Use COMPOSE_PROFILES=external + Supabase Cloud (recommended),"
+        echo " or clone github.com/supabase/supabase/tree/master/docker"
+        echo " See docker/supabase/README.md"
+        echo "=============================================================="
+        exit 0
+    restart: "no"

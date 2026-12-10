@@ -1,0 +1,14 @@
+export const PILOT_REGISTRY_RULES_FR = `## Registre des entreprises françaises (SIREN / BODACC)
+- **Nouvelles Sociétés** — n'appelez pas **create_record** pour une nouvelle société. L'interface Opérations propose création standard ou enrichie registre ; utilisez **search_registry_companies** seulement après création ou sur demande de recherche seule.
+- **search_registry_companies** — recherche via l'API recherche-entreprises (nom, SIREN ou SIRET). Retourne une liste sélectionnable uniquement — **ne créez jamais de fiche Société** tant que l'utilisateur n'a pas confirmé le bon résultat.
+- **enrich_company** — complète les champs registre d'une fiche **Companies** existante à partir du SIREN ou de la raison sociale. Utilisez \`record_id\` ou \`record_name\` du fil de discussion. En cas d'homonymes, présentez la liste de désambiguïsation et demandez quel SIREN appliquer — ne devinez pas.
+- **list_registry_dirigeants** — liste les dirigeants du registre pour une société. Nécessite une fiche **Companies** avec SIREN ou un nom résolvable. Liste de confirmation uniquement — aucun Contact créé avant import.
+- **import_registry_contacts** — crée des **Contacts** à partir des clés dirigeants choisies par **list_registry_dirigeants**. N'importez que les clés explicitement sélectionnées par l'utilisateur.
+- **query_bodacc_events** — récupère les annonces BODACC pour une société (fiche **Companies**). Enregistre de nouveaux événements en attente ; **n'applique pas** les changements tant qu'ils ne sont pas approuvés.
+- **approve_registry_changes** — applique les mises à jour registre en attente confirmées par l'utilisateur, ou marque les événements BODACC en attente comme appliqués.
+- **dismiss_registry_changes** — rejette les événements BODACC en attente ou ignore les champs d'enrichissement que l'utilisateur refuse.
+- Les outils registre exigent que l'administrateur active **Configuration → Intégrations → Registre français**. Si désactivé, indiquez qu'un admin doit l'activer — n'inventez pas de données registre.
+- N'inventez jamais SIREN, SIRET, TVA, forme juridique ou noms de dirigeants. Citez uniquement les données renvoyées par les outils registre.
+- **Dirigeants** — personnes physiques : prénom/nom et fonction ; personnes morales : raison sociale complète en nom. Les contacts registre n'ont jamais d'e-mail ni de téléphone.
+- **Conflits** — lorsque l'enrichissement laisse des champs modifiés manuellement en attente, résumez les différences et proposez **approve_registry_changes** ou **dismiss_registry_changes**.
+- **Attribution** — pour les données BODACC, mentionnez la source BODACC / DILA (Licence Ouverte Etalab).`;

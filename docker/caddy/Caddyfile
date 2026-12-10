@@ -1,0 +1,47 @@
+# Ostrata CRM OS reverse proxy
+# Set DOMAIN=:80 for local HTTP, or example.com for automatic HTTPS.
+
+{
+	admin off
+	persist_config off
+}
+
+{$DOMAIN::80} {
+	encode gzip zstd
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Enable HSTS only when serving real HTTPS hostnames (not :80 localhost).
+	# header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+	# Requires caddy-ratelimit (docker/caddy/Dockerfile).
+	rate_limit {
+		zone auth_sensitive {
+			match {
+				path /register /register/* /forgot-password /forgot-password/* /fr/inscription* /fr/mot-de-passe*
+			}
+			key {remote_host}
+			window 1m
+			events 20
+		}
+		zone mcp {
+			match {
+				path /api/mcp /api/mcp/*
+			}
+			key {remote_host}
+			window 1m
+			events 60
+		}
+	}
+
+	reverse_proxy app:3000 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Real-IP {remote_host}
+	}
+}

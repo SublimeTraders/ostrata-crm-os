@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "recordid": "bodacc-e2e-001",
+      "fields": {
+        "typeavis_lib": "Modification",
+        "dateparution": "2024-06-01",
+        "registre": ["552100554"],
+        "listepersonnes": "Changement de dénomination"
+      }
+    }
+  ],
+  "total_count": 1
+}

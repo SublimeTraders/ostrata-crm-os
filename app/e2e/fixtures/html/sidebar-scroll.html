@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>E2E Sidebar Scroll</title>
+</head>
+<body>
+  <header data-live-view-header>
+    <h1 class="t-title">E2E tall view</h1>
+  </header>
+  <main>
+    <section class="ostrata-card" style="margin: 1rem;">
+      <p>Scroll the parent page, then open the record sidebar.</p>
+      <button
+        type="button"
+        class="ostrata-btn"
+        data-edit-record
+        data-record-id="__RECORD_ID__"
+        data-schema-id="__SCHEMA_ID__"
+      >
+        Edit record
+      </button>
+      <button
+        type="button"
+        class="ostrata-btn ostrata-btn--ghost"
+        data-create-record
+        data-schema-id="__SCHEMA_ID__"
+        style="margin-left: 0.5rem;"
+      >
+        Create record
+      </button>
+    </section>
+    <div style="height: 3200px; padding: 1rem;" aria-hidden="true">
+      <p class="t-body-sm">Tall content spacer for parent scroll tests.</p>
+    </div>
+  </main>
+</body>
+</html>

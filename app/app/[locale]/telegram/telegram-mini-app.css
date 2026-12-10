@@ -1,0 +1,230 @@
+@layer components {
+  .telegram-mini-app {
+    --pilot-content-max-width: 48rem;
+    --pilot-message-user-max-width: 36rem;
+    --pilot-message-assistant-max-width: 42rem;
+
+    display: flex;
+    height: 100dvh;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface-0);
+    color: var(--fg-1);
+    font-family: var(--font-sans);
+  }
+
+  .telegram-mini-app-pane {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background: var(--surface-1);
+  }
+
+  .telegram-mini-app-main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface-1);
+  }
+
+  .telegram-mini-app-header {
+    padding-top: max(var(--space-4), env(safe-area-inset-top));
+  }
+
+  .telegram-mini-app-header .app-shell-sidebar-title-row {
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .telegram-mini-app-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--fg-2);
+    transition:
+      background var(--dur-fast) var(--ease-out-quart),
+      color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .telegram-mini-app-back:hover {
+    background: var(--surface-3);
+    color: var(--fg-1);
+  }
+
+  .telegram-mini-app-hint {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xs);
+    color: var(--fg-4);
+    line-height: var(--lh-normal);
+  }
+
+  .telegram-mini-app-record-body {
+    padding: var(--space-4);
+    padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
+    background: var(--surface-0);
+  }
+
+  .telegram-mini-app-record-body .pilot-record-list {
+    margin-top: 0;
+  }
+
+  .telegram-mini-app-status {
+    padding: var(--space-6) var(--space-4);
+    padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
+    font-size: var(--text-sm);
+    color: var(--fg-3);
+    text-align: center;
+  }
+
+  .telegram-mini-app-status--error {
+    color: var(--danger);
+  }
+
+  .telegram-mini-app-main .operations-thread-list {
+    padding-bottom: var(--space-6);
+  }
+
+  .telegram-thread-item {
+    width: 100%;
+    padding-right: var(--space-4);
+  }
+
+  .telegram-thread-item:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  /* —— Chat —— */
+  .telegram-chat {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    background: var(--surface-0);
+  }
+
+  .telegram-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-shrink: 0;
+    padding: var(--space-3) var(--space-4);
+    padding-top: max(var(--space-3), env(safe-area-inset-top));
+    border-bottom: 1px solid var(--border-1);
+    background: var(--surface-1);
+  }
+
+  .telegram-chat-header-workspace {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .telegram-chat-header-text {
+    min-width: 0;
+  }
+
+  .telegram-chat-header-pilot {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-snug);
+    color: var(--fg-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .telegram-chat-header-thread {
+    font-size: var(--text-2xs);
+    color: var(--fg-4);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .telegram-chat-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--space-4) var(--space-3) var(--space-2);
+  }
+
+  .telegram-chat-footer {
+    flex-shrink: 0;
+    padding: var(--space-2) var(--space-3) var(--space-2);
+    border-top: 1px solid var(--border-1);
+    background: var(--surface-1);
+  }
+
+  .telegram-chat-footer .pilot-composer-hint {
+    display: none;
+  }
+
+  /* —— Tab bar —— */
+  .telegram-tab-bar {
+    display: flex;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border-1);
+    background: var(--surface-1);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .telegram-tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--space-2) 0 var(--space-1);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+    color: var(--fg-4);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .telegram-tab--active {
+    color: var(--fg-1);
+  }
+
+  /* —— Error screen —— */
+  .telegram-mini-app-error {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+  }
+
+  .telegram-mini-app-error-title {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    color: var(--fg-1);
+  }
+
+  .telegram-mini-app-error-body {
+    max-width: 28rem;
+    font-size: var(--text-sm);
+    line-height: var(--lh-normal);
+    color: var(--fg-3);
+  }
+
+  .telegram-mini-app-error-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+}

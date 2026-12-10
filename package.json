@@ -1,0 +1,15 @@
+{
+  "name": "ostrata-crm-os",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Open-source self-hostable Ostrata CRM",
+  "scripts": {
+    "sync": "node scripts/sync-upstream.mjs",
+    "generate-secrets": "node scripts/generate-secrets.mjs",
+    "install:wizard": "node scripts/install.mjs",
+    "ostrata": "node scripts/ostrata-cli.mjs",
+    "leak-scan": "node scripts/leak-scan.mjs",
+    "test:app": "npm --prefix app test"
+  }
+}

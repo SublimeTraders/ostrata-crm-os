@@ -1,0 +1,65 @@
+.sv-table-skeleton {
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-1);
+}
+
+.sv-table-skeleton-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sv-table-skeleton-head {
+  background: var(--surface-2);
+}
+
+.sv-table-skeleton-th,
+.sv-table-skeleton-td {
+  padding: var(--space-2) var(--space-3);
+  vertical-align: middle;
+}
+
+.sv-table-skeleton-th {
+  border-bottom: 1px solid var(--border-1);
+}
+
+.sv-table-skeleton-td {
+  border-top: 1px solid var(--border-1);
+}
+
+.sv-table-skeleton-block {
+  display: block;
+  height: 0.75rem;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface-3) 45%,
+    var(--surface-2) 90%
+  );
+  background-size: 200% 100%;
+  animation: sv-table-skeleton-shimmer 1.1s ease-in-out infinite;
+}
+
+.sv-table-skeleton-block--head {
+  height: 0.65rem;
+  width: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-table-skeleton-block {
+    animation: none;
+    background: var(--surface-3);
+  }
+}
+
+@keyframes sv-table-skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}

@@ -1,0 +1,82 @@
+/* Live views grid — flat surfaces, token accent only (no gradients). */
+
+[data-theme="dark"] .live-view-card {
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+[data-theme="dark"] .live-view-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+}
+
+[data-theme="dark"] .live-view-card--pinned {
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .live-view-card__preview-wrap {
+  background: var(--surface-2);
+  padding: 0.375rem 0.375rem 0;
+}
+
+[data-theme="dark"] .live-view-card__preview-frame {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-1);
+}
+
+[data-theme="dark"] .live-view-card__body {
+  border-top: 1px solid var(--border-1);
+}
+
+[data-theme="dark"] .live-view-card__badge {
+  border: 1px solid var(--border-1);
+  background: var(--surface-2);
+}
+
+[data-theme="dark"] .live-view-card__preview-loading {
+  background: var(--surface-3);
+}
+
+[data-theme="light"] .live-view-card {
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+[data-theme="light"] .live-view-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+}
+
+[data-theme="light"] .live-view-card--pinned {
+  border-color: var(--accent);
+}
+
+/* List row layout */
+
+.live-view-list-row {
+  box-shadow: var(--shadow-1);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+.live-view-list-row:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-2);
+}
+
+.live-view-list-row__preview .live-view-card__preview-wrap {
+  padding: 0;
+}
+
+.live-view-list-row__preview .live-view-card__preview-frame {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-1);
+}

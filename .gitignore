@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+app/node_modules/
+app/.next/
+app/test-results/
+app/.auth/
+*.tsbuildinfo
+.DS_Store
+docker-data/
+backups/*
+!backups/.gitkeep

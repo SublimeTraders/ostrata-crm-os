@@ -1,0 +1,167 @@
+# Ostrata CRM OS — Docker Compose (v0.1)
+#
+# Profiles
+# --------
+#   external (recommended): app + cron + caddy + migrator.
+#     Requires a Supabase Cloud (or self-hosted Supabase) project via .env.
+#     Set COMPOSE_PROFILES=external in .env (happy path for indie installs).
+#
+#   bundled: Postgres + migrator + app + cron + caddy + backup.
+#     Provides a database only. Auth / Storage / Realtime / Kong are NOT
+#     faked here — a broken half-Supabase stack is worse than a clear path.
+#     For full Auth/Storage/Realtime, either:
+#       1) use Supabase Cloud with the `external` profile (recommended), or
+#       2) follow docker/supabase/README.md and optionally
+#          `docker compose -f docker/supabase/docker-compose.supabase.yml …`
+#
+#   dev:     adds Mailpit (SMTP UI on :8025, SMTP on :1025)
+#   studio:  reserved for optional Studio; not exposed via Caddy by default
+#
+# Examples
+# --------
+#   cp .env.example .env && npm run generate-secrets
+#   docker compose --profile external up -d --build
+#   docker compose --profile bundled --profile dev up -d --build
+
+name: ostrata-crm-os
+
+services:
+  caddy:
+    build:
+      context: ./docker/caddy
+    profiles: ["bundled", "external"]
+    ports:
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    env_file: .env
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ./app
+      dockerfile: ../docker/app.Dockerfile
+    profiles: ["bundled", "external"]
+    env_file: .env
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    expose:
+      - "3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+
+  cron:
+    build:
+      context: ./docker/cron
+    profiles: ["bundled", "external"]
+    env_file: .env
+    environment:
+      APP_URL: ${APP_URL:-http://app:3000}
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: ./db/migrator
+    profiles: ["bundled", "external"]
+    env_file: .env
+    volumes:
+      - ./app/supabase/migrations:/migrations/upstream:ro
+      - ./db/oss-migrations:/migrations/oss:ro
+      - ./db/baseline:/migrations/baseline:ro
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+    restart: "no"
+
+  db:
+    # Prefer the public ECR mirror when Docker Hub rate-limits supabase/* pulls.
+    # Fallback documented in docker/supabase/README.md: postgres:15 (extensions differ).
+    image: public.ecr.aws/supabase/postgres:15.8.1.060
+    profiles: ["bundled"]
+    env_file: .env
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required for bundled profile}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_EXP: ${JWT_EXP:-3600}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # Internal network only — do not publish 5432 to the host by default.
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ["dev"]
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+    restart: unless-stopped
+
+  # Optional Studio — bind to localhost only; NOT routed through Caddy.
+  # Optional — localhost only; not proxied by Caddy. Prefer official supabase/docker Studio.
+  studio:
+    image: supabase/studio:latest
+    profiles: ["studio"]
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:-54323}:3000"
+    env_file: .env
+    environment:
+      STUDIO_PG_META_URL: ${STUDIO_PG_META_URL:-http://meta:8080}
+      SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+      SUPABASE_PUBLIC_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-${ANON_KEY:-}}
+      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-${SERVICE_ROLE_KEY:-}}
+    restart: unless-stopped
+
+  backup:
+    build:
+      context: ./docker/backup
+    profiles: ["bundled"]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-7}
+    volumes:
+      - ./backups:/backups
+      - db_data:/var/lib/postgresql/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:

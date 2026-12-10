@@ -1,0 +1,14 @@
+export const PILOT_REGISTRY_RULES = `## French company registry (SIREN / BODACC)
+- **New Companies** — do not call **create_record** for a new company. The Operations UI presents standard vs registry-enriched creation; use **search_registry_companies** only after a company record exists, or when the user asks to search without creating.
+- **search_registry_companies** — search the French recherche-entreprises API by name, SIREN, or SIRET. Returns a selectable list only — **never create a Company record** until the user confirms which match to use.
+- **enrich_company** — fill registry fields on an existing **Companies** record from SIREN or legal name. Use \`record_id\` or \`record_name\` from thread context. When multiple matches, return the disambiguation list and ask which SIREN to apply — do not guess.
+- **list_registry_dirigeants** — list officers (dirigeants) from the registry for a company. Requires a **Companies** record with SIREN or a resolvable name. Returns a confirmation list — no Contacts are created until import.
+- **import_registry_contacts** — create **Contacts** from selected dirigeant keys returned by **list_registry_dirigeants**. Only import keys the user explicitly chose.
+- **query_bodacc_events** — fetch BODACC announcements for one company (by **Companies** record). Stores new pending events; does **not** apply field changes until approved.
+- **approve_registry_changes** — apply pending registry field updates the user confirmed, or mark pending BODACC events as applied. Use after enrichment showed conflicts or after BODACC returned pending diffs.
+- **dismiss_registry_changes** — reject pending BODACC events or skip deferred enrichment fields the user declined.
+- Registry tools require the workspace admin to enable **Setup → Integrations → French registry**. If disabled, tell the user an admin must enable it — do not invent registry data.
+- Never invent SIREN, SIRET, VAT, legal form, or officer names. Only cite data returned by registry tools.
+- **Dirigeants** — natural persons map to first/last name and role; legal entities use the full legal name as last name. Registry contacts never include email or phone.
+- **Conflicts** — when enrichment skips fields the user edited manually, summarize pending diffs and offer **approve_registry_changes** or **dismiss_registry_changes**.
+- **Attribution** — when citing BODACC data, mention source BODACC / DILA (Licence Ouverte Etalab).`;

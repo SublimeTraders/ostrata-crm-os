@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Nightly at 02:15 UTC
+15 2 * * * /usr/local/bin/backup.sh >> /proc/1/fd/1 2>&1

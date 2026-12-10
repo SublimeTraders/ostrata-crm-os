@@ -1,0 +1,22 @@
+{
+  "id": "demo-cartridge",
+  "name": "Demo Cartridge",
+  "version": "0.1.0",
+  "description": "Minimal demo plugin for Lot0 testing. Includes stub schema pack and feature flag. Not a real ERP connector.",
+  "icon": "🎭",
+  "author": "OSTRATA Platform",
+  "compatCore": null,
+  "schemaPacks": [
+    {
+      "id": "demo-schema-pack",
+      "name": "Demo Schema Pack",
+      "description": "Stub schema pack for testing Lot0 plugin framework",
+      "objects": []
+    }
+  ],
+  "flags": [
+    "demo-feature-flag"
+  ],
+  "permissions": [],
+  "migrations": []
+}

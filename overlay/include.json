@@ -1,0 +1,31 @@
+{
+  "directories": [
+    "app",
+    "components",
+    "hooks",
+    "i18n",
+    "lib",
+    "messages",
+    "plugins",
+    "public",
+    "scripts",
+    "supabase/migrations",
+    "e2e"
+  ],
+  "files": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.e2e.json",
+    "next.config.ts",
+    "next-env.d.ts",
+    "postcss.config.mjs",
+    "eslint.config.mjs",
+    "vitest.config.mts",
+    "playwright.config.ts",
+    "components.json",
+    "proxy.ts",
+    ".env.example",
+    ".gitignore"
+  ]
+}

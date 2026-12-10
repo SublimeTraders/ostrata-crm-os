@@ -1,0 +1,4 @@
+# Optional SQL baseline dump(s) for greenfield installs.
+# If this directory contains *.sql and schema_migrations is empty, the migrator
+# applies the baseline and marks all upstream migration filenames as applied,
+# then continues with db/oss-migrations/.

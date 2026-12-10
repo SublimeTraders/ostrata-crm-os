@@ -1,0 +1,141 @@
+@import url("https://rsms.me/inter/inter.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "./design-tokens.css";
+@import "tailwindcss" source("..");
+@import "./site-shell.css";
+
+/* Maps design tokens to Tailwind v4 theme + shadcn/ui semantics */
+@theme inline {
+  --color-background: var(--surface-0);
+  --color-foreground: var(--fg-1);
+  --color-card: var(--surface-2);
+  --color-card-foreground: var(--fg-1);
+  --color-popover: var(--surface-2);
+  --color-popover-foreground: var(--fg-1);
+  /* Brand yellow — use bg-primary / text-primary-foreground or var(--accent) */
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-fg);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--fg-1);
+  --color-muted: var(--surface-1);
+  --color-muted-foreground: var(--fg-3);
+  /* shadcn "accent" = neutral hover surface, NOT brand yellow */
+  --color-accent: var(--surface-3);
+  --color-accent-foreground: var(--fg-1);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--surface-0);
+  --color-border: var(--border-1);
+  --color-input: var(--border-1);
+  --color-ring: var(--border-2);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+/* Request access embed — override embed.js defaults on .ostrata-form (injected there too) */
+.request-access-form-frame,
+.request-access-form-frame .ostrata-form {
+  min-height: 12rem;
+  --of-font: var(--font-sans, inherit);
+  --of-color: var(--fg-1);
+  --of-color-muted: var(--fg-3);
+  --of-bg: var(--surface-0);
+  --of-border: var(--border-1);
+  --of-radius: var(--radius-sm);
+  --of-gap: var(--space-4);
+  --of-btn-bg: var(--accent);
+  --of-btn-color: var(--accent-fg);
+  --of-btn-radius: var(--radius-sm);
+  --of-error: var(--danger);
+  --of-success: var(--success);
+}
+
+.request-access-form-frame .ostrata-form-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.request-access-form-frame .ostrata-form-help {
+  color: var(--fg-3);
+}
+
+.request-access-form-frame .ostrata-form-input,
+.request-access-form-frame .ostrata-form-select,
+.request-access-form-frame .ostrata-form-textarea {
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-md);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+.request-access-form-frame .ostrata-form-input:focus,
+.request-access-form-frame .ostrata-form-select:focus,
+.request-access-form-frame .ostrata-form-textarea:focus {
+  outline: none;
+  border-color: var(--border-2);
+  box-shadow: var(--shadow-focus);
+}
+
+.request-access-form-frame .ostrata-form-input::placeholder,
+.request-access-form-frame .ostrata-form-textarea::placeholder {
+  color: var(--fg-4);
+}
+
+.request-access-form-frame .ostrata-form-submit {
+  min-height: 44px;
+  padding-inline: var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background var(--dur-fast) var(--ease-out-quart);
+}
+
+.request-access-form-frame .ostrata-form-submit:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--accent-hover);
+}
+
+.request-access-form-frame .ostrata-form-submit:active:not(:disabled) {
+  background: var(--accent-press);
+}
+
+.request-access-form-frame .ostrata-form-message.error {
+  color: var(--danger);
+}
+
+.request-access-form-frame .ostrata-form-message.success {
+  color: var(--success);
+}
+
+/* Site nav — after Tailwind + site-shell so opaque bar wins over preflight/utilities */
+nav.nav {
+  background-color: var(--site-nav-bg);
+  border-bottom: 1px solid var(--site-nav-border);
+  isolation: isolate;
+}
+
+nav.nav .nav-bar {
+  background-color: var(--site-nav-bg);
+}
+
+nav.nav.nav--mega-open {
+  background-color: var(--site-nav-bg);
+  border-bottom-color: transparent;
+}
+
+.nav-mega-dismiss-layer {
+  position: fixed;
+  inset: var(--site-nav-height) 0 0;
+  z-index: 198;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+nav.nav .nav-mega-panel {
+  z-index: 199;
+}

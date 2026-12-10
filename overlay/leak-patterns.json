@@ -1,0 +1,80 @@
+{
+  "deny": [
+    {
+      "id": "supabase-project-ref-jhoub",
+      "pattern": "jhoubtywkvsgifnzdhdt",
+      "description": "Private Supabase project ref"
+    },
+    {
+      "id": "supabase-project-ref-quugx",
+      "pattern": "quugxheanfmwlncyhnhp",
+      "description": "Private Supabase project ref"
+    },
+    {
+      "id": "stripe-account-id",
+      "pattern": "acct_[A-Za-z0-9]{10,}",
+      "allow": ["acct_PLACEHOLDER"],
+      "description": "Stripe account ids (except PLACEHOLDER)"
+    },
+    {
+      "id": "stripe-product-id",
+      "pattern": "prod_[A-Za-z0-9]{10,}",
+      "description": "Stripe product ids"
+    },
+    {
+      "id": "stripe-price-id",
+      "pattern": "price_[A-Za-z0-9]{14,}",
+      "description": "Stripe price ids (not column names like price_id)"
+    },
+    {
+      "id": "stripe-secret-live",
+      "pattern": "sk_live_[A-Za-z0-9]+",
+      "description": "Stripe live secret key"
+    },
+    {
+      "id": "stripe-secret-test",
+      "pattern": "sk_test_[A-Za-z0-9]+",
+      "description": "Stripe test secret key"
+    },
+    {
+      "id": "stripe-webhook-secret",
+      "pattern": "whsec_[A-Za-z0-9]+",
+      "description": "Stripe webhook signing secret"
+    },
+    {
+      "id": "anthropic-api-key",
+      "pattern": "sk-ant-[A-Za-z0-9_-]+",
+      "description": "Anthropic API key"
+    },
+    {
+      "id": "google-api-key",
+      "pattern": "AIza[A-Za-z0-9_-]{20,}",
+      "description": "Google API key"
+    },
+    {
+      "id": "brevo-api-key",
+      "pattern": "xkeysib-[A-Za-z0-9_-]+",
+      "description": "Brevo/Sendinblue API key"
+    },
+    {
+      "id": "ostrata-io-domain",
+      "pattern": "ostrata\\.io",
+      "description": "ostrata.io references inside app/ (allowed only in OSS-root README.md and docs/)"
+    },
+    {
+      "id": "linkedin-profile",
+      "pattern": "linkedin\\.com/in/",
+      "description": "Personal LinkedIn profile URLs"
+    },
+    {
+      "id": "local-absolute-path",
+      "pattern": "/Users/",
+      "description": "Local developer absolute paths"
+    },
+    {
+      "id": "request-access-form-uuid",
+      "pattern": "58df0c9f-1050-4a24-ae0c-996b086912b0",
+      "description": "Private REQUEST_ACCESS form UUID"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+/* Standard Views record panel — Live Views chrome, docked right */
+
+.sv-record-panel-overlay {
+  position: fixed;
+  /* Sit under site nav — do not cover header */
+  inset: var(--site-nav-height) 0 0;
+  z-index: 10000;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sv-record-panel-overlay--open {
+  pointer-events: none;
+}
+
+/* Invisible hit-target for click-outside close — no screen dim. */
+.sv-record-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sv-record-panel-overlay--open .sv-record-panel-scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sv-record-panel-sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(32rem, 94vw);
+  max-width: 94vw;
+  height: 100%;
+  margin: 0;
+  border: none;
+  border-left: 1px solid var(--border-1);
+  border-radius: 0;
+  /* Left-cast shadow only — omnidirectional blur left a dark hairline under the nav */
+  box-shadow: -12px 0 32px oklch(0 0 0 / 0.14);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface-1);
+  color: var(--fg-1);
+  transform: translate3d(100%, 0, 0);
+  transition:
+    transform var(--dur-normal) var(--ease-out-quart),
+    width var(--dur-normal) var(--ease-out-quart);
+  will-change: transform;
+  box-sizing: border-box;
+  isolation: isolate;
+  pointer-events: auto;
+  backface-visibility: hidden;
+}
+
+.sv-record-panel-overlay--open .sv-record-panel-sidebar {
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+  /* Nav-colored 1px seal kills compositor hairline without eating into the header */
+  box-shadow:
+    0 -1px 0 0 var(--site-nav-bg),
+    -12px 0 32px oklch(0 0 0 / 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-record-panel-sidebar {
+    transition: none;
+  }
+}
+
+.sv-record-panel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-5) var(--space-5) var(--space-3);
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.sv-record-panel-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sv-record-panel-eyebrow {
+  margin: 0;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.sv-record-panel-title {
+  margin: var(--space-1) 0 0;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  color: var(--fg-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-record-panel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.sv-record-panel-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sv-record-panel-chrome .record-chrome-action,
+.sv-record-panel-chrome-btn {
+  box-sizing: border-box;
+  height: 2rem;
+  min-height: 2rem;
+}
+
+.sv-record-panel-chrome-btn {
+  padding-inline: var(--space-3);
+}
+
+.sv-record-panel-body {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-4) var(--space-5);
+}
+
+/* Ops chat list accent rail — strip inside Standard Views panel */
+.sv-record-panel-body .pilot-record-list {
+  margin: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+.sv-record-panel-body .pilot-related-panel {
+  width: 100%;
+}
+
+.sv-record-panel-body .sv-record-panel-main > .pilot-related-panel {
+  margin-top: var(--space-4);
+}
+
+.sv-record-panel-sidebar--notes {
+  width: min(64rem, 96vw);
+  max-width: 96vw;
+}
+
+.sv-record-panel-body--with-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .sv-record-panel-body--with-notes {
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .sv-record-panel-sidebar,
+  .sv-record-panel-sidebar--notes {
+    width: 100%;
+    max-width: 100%;
+    border-left: none;
+  }
+
+  .sv-record-panel-body--with-notes {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sv-record-panel-body--with-notes .sv-record-panel-main {
+    display: none;
+  }
+
+  .sv-record-notes-panel {
+    position: relative;
+    z-index: 1;
+    background: var(--surface-1);
+  }
+}
+
+.sv-record-notes-panel {
+  min-width: 0;
+  max-height: none;
+  margin-top: 0;
+  box-shadow: none;
+  background: var(--surface-1);
+}
+
+.sv-record-panel-main {
+  min-width: 0;
+}

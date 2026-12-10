@@ -1,0 +1,128 @@
+{
+  "replacements": [
+    {
+      "find": "florent.desiderio@plus-it.tech",
+      "replace": "jane.doe@example.com"
+    },
+    {
+      "find": "Florent Desiderio",
+      "replace": "Jane Doe"
+    },
+    {
+      "find": "Florent",
+      "replace": "Jane"
+    },
+    {
+      "find": "Desiderio",
+      "replace": "Doe"
+    },
+    {
+      "find": "linkedin.com/in/florentdesiderio",
+      "replace": "linkedin.com/in/jane-doe"
+    },
+    {
+      "find": "https://www.example.com/in/jane-doe",
+      "replace": "https://www.linkedin.com/in/jane-doe"
+    },
+    {
+      "find": "warren.sergeant@fineqia.com",
+      "replace": "alex.smith@example.com"
+    },
+    {
+      "find": "contact@cultiveau.fr",
+      "replace": "hello@example.org"
+    },
+    {
+      "find": "acct_1U0fy5FRyD4AYxTg",
+      "replace": "acct_PLACEHOLDER"
+    },
+    {
+      "find": "prod_V1lfsovze5ddJG",
+      "replace": ""
+    },
+    {
+      "find": "price_1U1i8MFRyD4AYxTgSIkQ4rBI",
+      "replace": ""
+    },
+    {
+      "find": "price_1U1iFNFRyD4AYxTg2TUhXyfM",
+      "replace": ""
+    },
+    {
+      "find": "jhoubtywkvsgifnzdhdt",
+      "replace": "YOUR_SUPABASE_PROJECT_REF"
+    },
+    {
+      "find": "quugxheanfmwlncyhnhp",
+      "replace": "YOUR_SUPABASE_PROJECT_REF"
+    },
+    {
+      "find": "https://app.ostrata.io/platform-invite/",
+      "replace": "https://example.com/platform-invite/"
+    },
+    {
+      "find": "https://app.ostrata.io/welcome/",
+      "replace": "https://example.com/welcome/"
+    },
+    {
+      "find": "https://preprod.ostrata.io",
+      "replace": "https://example.com"
+    },
+    {
+      "find": "https://www.ostrata.io",
+      "replace": "https://example.com"
+    },
+    {
+      "find": "https://ostrata.io",
+      "replace": "https://example.com"
+    },
+    {
+      "find": "http://ostrata.io",
+      "replace": "https://example.com"
+    },
+    {
+      "find": "app.ostrata.io",
+      "replace": "example.com"
+    },
+    {
+      "find": "preprod.ostrata.io",
+      "replace": "example.com"
+    },
+    {
+      "find": "www.ostrata.io",
+      "replace": "example.com"
+    },
+    {
+      "find": "account@ostrata.io",
+      "replace": "admin@example.com"
+    },
+    {
+      "find": "support@ostrata.io",
+      "replace": "support@example.com"
+    },
+    {
+      "find": "ostrata.io",
+      "replace": "example.com"
+    },
+    {
+      "find": "Sublime Traders SAS",
+      "replace": "Example Operator"
+    },
+    {
+      "find": "122 Rue Amelot, 75011 Paris, France",
+      "replace": "Set your company address in instance settings"
+    },
+    {
+      "find": "917 821 340 00010",
+      "replace": ""
+    },
+    {
+      "find": "917 821 340",
+      "replace": ""
+    },
+    {
+      "find": "FR13 917 821 340",
+      "replace": ""
+    }
+  ]
+}

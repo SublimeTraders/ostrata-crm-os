@@ -1,0 +1,304 @@
+/* =========================================================================
+   OSTRATA Design Tokens
+   "The Quiet Instrument" — precision, restraint, dual-theme.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   Colors — defaults are dark theme. Light theme overrides below.
+   Dark canvas is #383b42 (lighter dark). Neutrals keep a trace cool hue.
+   Pure #000 / #fff are prohibited.
+   ------------------------------------------------------------------------- */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surface scale — lighter dark (#383b42 canvas), layered by tint depth */
+  --surface-0: #383b42;                 /* canvas / page background */
+  --surface-1: oklch(0.382 0.012 267);  /* panels, sidebar */
+  --surface-2: oklch(0.412 0.011 267);  /* cards, inputs at rest */
+  --surface-3: oklch(0.452 0.010 267);  /* hover, active rows */
+  --surface-4: oklch(0.502 0.009 267);  /* pressed, popovers */
+
+  /* Foreground scale — high-contrast cool neutrals (muted raised for #383b42) */
+  --fg-1: oklch(0.965 0.004 267);   /* primary text */
+  --fg-2: oklch(0.820 0.006 267);   /* secondary */
+  --fg-3: oklch(0.720 0.008 267);   /* muted — labels, timestamps */
+  --fg-4: oklch(0.600 0.008 267);   /* disabled, placeholders */
+
+  /* Borders — above surfaces so dividers stay visible on lighter dark */
+  --border-1: oklch(0.520 0.010 267);   /* default divider (above surface-4) */
+  --border-2: oklch(0.580 0.010 267);   /* emphasized, focus rings */
+  --border-strong: oklch(0.650 0.010 267);
+
+  /* Fixed site header (marketing + app shell) — stays deeper than canvas */
+  --site-nav-height: 56px;
+  --site-nav-bg: oklch(0.28 0.012 267);
+  --site-nav-border: oklch(0.38 0.012 267);
+
+  /* The Accent — warm amber. ≤10% of any screen. */
+  --accent: oklch(0.797 0.167 75.9);         /* #f9ab02, action */
+  --accent-hover: oklch(0.840 0.162 75.9);
+  --accent-press: oklch(0.675 0.168 54.2);   /* #e37401, pressed */
+  --accent-fg: oklch(0.155 0.008 75.9);      /* text on accent */
+  --accent-soft: oklch(0.797 0.167 75.9 / 0.14);
+  --accent-ring: oklch(0.797 0.167 75.9 / 0.40);
+
+  /* Semantic — used sparingly, never decoratively */
+  --success: oklch(0.745 0.135 165);
+  --warning: oklch(0.795 0.135 80);
+  --danger:  oklch(0.685 0.180 25);
+  --info:    var(--accent);
+
+  /* AI signal — same accent, marks AI-authored content */
+  --ai-mark: var(--accent);
+
+  /* Shadows — only on detached surfaces (softer on lighter dark) */
+  --shadow-1: 0 1px 2px 0 oklch(0 0 0 / 0.28);
+  --shadow-2: 0 4px 12px -2px oklch(0 0 0 / 0.32),
+              0 2px 4px -1px oklch(0 0 0 / 0.22);
+  --shadow-3: 0 16px 32px -8px oklch(0 0 0 / 0.40),
+              0 4px 8px -2px oklch(0 0 0 / 0.26);
+  --shadow-focus: 0 0 0 3px var(--accent-ring);
+
+  /* Import wizard path */
+  --import-path-gap: var(--surface-0);
+  --import-path-tray: var(--surface-1);
+  --import-path-complete-bg: var(--accent);
+  --import-path-complete-fg: var(--accent-fg);
+  --import-path-current-bg: oklch(0.562 0.010 267);
+  --import-path-current-fg: var(--fg-1);
+  --import-path-upcoming-bg: oklch(0.477 0.010 267);
+  --import-path-upcoming-fg: oklch(0.78 0.008 267);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-0: oklch(0.985 0.003 240);
+  --surface-1: oklch(0.970 0.004 240);
+  --surface-2: oklch(0.950 0.005 240);
+  --surface-3: oklch(0.920 0.006 240);
+  --surface-4: oklch(0.885 0.007 240);
+
+  --fg-1: oklch(0.205 0.010 240);
+  --fg-2: oklch(0.385 0.010 240);
+  --fg-3: oklch(0.545 0.010 240);
+  --fg-4: oklch(0.685 0.008 240);
+
+  --border-1: oklch(0.890 0.006 240);
+  --border-2: oklch(0.825 0.008 240);
+  --border-strong: oklch(0.745 0.010 240);
+
+  --site-nav-height: 56px;
+  --site-nav-bg: oklch(0.1 0.008 250);
+  --site-nav-border: oklch(0.22 0.01 250);
+
+  /* Same amber as dark — buttons, badges, and links stay consistent across themes */
+  --accent: oklch(0.797 0.167 75.9);
+  --accent-hover: oklch(0.840 0.162 75.9);
+  --accent-press: oklch(0.675 0.168 54.2);
+  --accent-fg: oklch(0.155 0.008 75.9);
+  --accent-soft: oklch(0.797 0.167 75.9 / 0.14);
+  --accent-ring: oklch(0.797 0.167 75.9 / 0.40);
+
+  --success: oklch(0.495 0.130 165);
+  --warning: oklch(0.595 0.130 75);
+  --danger:  oklch(0.535 0.180 25);
+
+  --shadow-1: 0 1px 2px 0 oklch(0.205 0.010 240 / 0.06);
+  --shadow-2: 0 4px 12px -2px oklch(0.205 0.010 240 / 0.10),
+              0 2px 4px -1px oklch(0.205 0.010 240 / 0.05);
+  --shadow-3: 0 16px 32px -8px oklch(0.205 0.010 240 / 0.18),
+              0 4px 8px -2px oklch(0.205 0.010 240 / 0.08);
+  --shadow-focus: 0 0 0 3px var(--accent-ring);
+
+  /* Import wizard path */
+  --import-path-gap: oklch(0.978 0.003 240);
+  --import-path-tray: var(--surface-0);
+  --import-path-complete-bg: var(--accent);
+  --import-path-complete-fg: var(--accent-fg);
+  --import-path-current-bg: oklch(1 0 0);
+  --import-path-current-fg: var(--fg-1);
+  --import-path-upcoming-bg: oklch(0.925 0.006 240);
+  --import-path-upcoming-fg: oklch(0.48 0.010 240);
+}
+
+/* -------------------------------------------------------------------------
+   Typography
+   Single family — Inter. Hierarchy through weight + size, never font variety.
+   The Weight Ladder: adjacent levels differ by ≥1 weight step AND ≥1.25× size.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --font-sans: "Inter", "Inter var", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+               "Liberation Mono", monospace;
+
+  /* Type scale (px) — 1.25× steps */
+  --text-2xs: 11px;
+  --text-xs:  12px;
+  --text-sm:  13px;
+  --text-md:  14px;   /* default body */
+  --text-lg:  16px;
+  --text-xl:  20px;
+  --text-2xl: 25px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+
+  /* Line heights */
+  --lh-tight:   1.10;
+  --lh-snug:    1.20;
+  --lh-normal:  1.45;
+  --lh-relaxed: 1.60;
+
+  /* Tracking */
+  --tracking-tight:  -0.022em;
+  --tracking-snug:   -0.012em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.04em;
+  --tracking-caps:    0.08em;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold: 600;
+  --weight-bold:    700;
+
+  /* -----------------------------------------------------------------------
+     Spacing — 4px base, varied for rhythm (no uniform-padding)
+     ----------------------------------------------------------------------- */
+  --space-0:   0;
+  --space-px:  1px;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii — modest, never pill-by-default */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-pill: 9999px;
+
+  /* Motion — exponential ease-out only. No bounce, no elastic. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast:   120ms;
+  --dur-normal: 180ms;
+  --dur-slow:   280ms;
+
+  /* Reading column — body never spans full viewport */
+  --measure: 68ch;
+}
+
+/* -------------------------------------------------------------------------
+   Semantic typography styles — apply directly or via utility classes
+   ------------------------------------------------------------------------- */
+
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  background: var(--surface-0);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.t-display {
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+}
+
+.t-headline {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+  color: var(--fg-1);
+}
+
+.t-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-snug);
+  color: var(--fg-1);
+}
+
+.t-subtitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+.t-body {
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  max-width: var(--measure);
+}
+
+.t-body-sm {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+.t-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--fg-3);
+}
+
+.t-label-caps {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  font-feature-settings: "calt" 0;
+}
+
+.t-code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-2);
+  border: 1px solid var(--border-1);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  color: var(--fg-1);
+}

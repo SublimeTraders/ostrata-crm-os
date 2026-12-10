@@ -1,0 +1,28 @@
+{
+  "siren": "552100554",
+  "nom_complet": "BNP PARIBAS",
+  "nom_raison_sociale": "BNP PARIBAS",
+  "nature_juridique": "5710",
+  "activite_principale": "64.19Z",
+  "date_creation": "2000-05-23",
+  "etat_administratif": "A",
+  "siege": {
+    "siret": "55210055400015",
+    "adresse": "16 BOULEVARD DES ITALIENS",
+    "code_postal": "75009",
+    "libelle_commune": "PARIS"
+  },
+  "dirigeants": [
+    {
+      "nom": "DUPONT",
+      "prenoms": "Jean",
+      "qualite": "Directeur général",
+      "type_dirigeant": "personne physique"
+    },
+    {
+      "nom": "HOLDING SA",
+      "qualite": "Président",
+      "type_dirigeant": "personne morale"
+    }
+  ]
+}
