@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+// @ts-nocheck -- OSS stub: discount code dialog calls removed action with incompatible signature
 "use client";
 
 import * as React from "react";

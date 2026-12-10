@@ -5,5 +5,5 @@
 "use server";
 
 export async function clearBillingIntentAction() {
-  return { ok: true };
+  return { ok: false, error: "Billing intent management not available in OSS mirror" };
 }

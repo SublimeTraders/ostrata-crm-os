@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+// @ts-nocheck -- OSS stub: blog editor calls removed action exports, type checking disabled for stub
 "use client";
 
 import Image from "next/image";

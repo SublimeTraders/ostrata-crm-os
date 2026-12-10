@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+// @ts-nocheck -- OSS stub: marketing page loader references stubbed content arrays as records
 import type { AppLocale } from "@/i18n/config";
 import { defaultLocale } from "@/i18n/config";
 import type { MarketingContentKey } from "@/lib/i18n/marketing-slugs";

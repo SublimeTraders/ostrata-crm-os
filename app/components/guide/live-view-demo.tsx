@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+// @ts-nocheck -- OSS stub: demo references stubbed content types with incomplete structure
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";

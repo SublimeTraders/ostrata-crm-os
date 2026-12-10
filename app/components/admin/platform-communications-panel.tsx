@@ -1,5 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+// @ts-nocheck -- OSS stub: communications panel calls removed email actions with incompatible signatures
 "use client";
 
 import { useState, useTransition } from "react";
