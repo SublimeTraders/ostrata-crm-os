@@ -124,7 +124,7 @@ async function main() {
 
   const organizationId = membership.organization_id;
 
-  let { data: schemas, error: schemasError } = await supabase
+  const { data: schemas, error: schemasError } = await supabase
     .from("custom_object_schemas")
     .select("id, name, api_name")
     .eq("org_id", organizationId)
@@ -162,7 +162,7 @@ async function main() {
   const schema = pickE2ESchema(schemas);
   console.log(`✓ Using E2E schema: ${schema.name} (${schema.id})`);
 
-  let { data: records, error: recordsError } = await supabase
+  const { data: records, error: recordsError } = await supabase
     .from("custom_records")
     .select("id, name")
     .eq("org_id", organizationId)

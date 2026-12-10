@@ -50,7 +50,7 @@ export async function updateSession(
   request: NextRequest,
   response?: NextResponse,
 ): Promise<NextResponse> {
-  let supabaseResponse = response ?? NextResponse.next({ request });
+  const supabaseResponse = response ?? NextResponse.next({ request });
 
   const serverAction = isServerActionRequest(request);
 

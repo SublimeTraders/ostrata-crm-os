@@ -97,7 +97,7 @@ export async function deleteKnowledgeDocumentsBySource(input: {
 }): Promise<void> {
   const supabase = createServiceRoleClient();
 
-  let query = supabase
+  const query = supabase
     .from("workspace_knowledge_documents")
     .select("id, external_id")
     .eq("organization_id", input.organizationId)
