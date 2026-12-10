@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-push:
+    name: Build and push image (placeholder)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder release
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          IMAGE="ghcr.io/sublimetraders/ostrata-crm-os"
+          echo "Would build and push: ${IMAGE}:${TAG} and ${IMAGE}:latest"
+          echo "Dockerfile / image build is not fully wired in this placeholder."
+          echo "Steps to implement:"
+          echo "  1. docker/login-action for ghcr.io"
+          echo "  2. docker/build-push-action with tags ${IMAGE}:${TAG}, ${IMAGE}:latest"
+          echo "  3. SBOM / provenance attestations"
+          # Fail soft so tags can exist before the image pipeline is ready.
+          exit 0
