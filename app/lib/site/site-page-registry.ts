@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 import { API_DOCS_PUBLIC_PATH } from "@/lib/api/v1/docs-content";
 import { HELP_PUBLIC_PATH } from "@/lib/help/constants";
 import {

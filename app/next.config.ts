@@ -21,20 +21,6 @@ const supabaseAnonKey =
   process.env.SUPABASE_ANON_KEY?.trim();
 
 const nextConfig: NextConfig = {
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          { key: "X-DNS-Prefetch-Control", value: "off" },
-        ],
-      },
-    ];
-  },
   output: "standalone",
   productionBrowserSourceMaps: false,
   // App lives in `ostrata/`; parent repo may have env files but no npm workspace.
@@ -92,6 +78,17 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Global security headers
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "X-DNS-Prefetch-Control", value: "off" },
+        ],
+      },
       // Homepage - both EN (/) and FR (/fr)
       {
         source: "/",
