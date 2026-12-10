@@ -1,7 +1,19 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeAll } from "vitest";
 
 vi.mock("@/lib/pilot/knowledge/retrieve", () => ({
   retrieveKnowledgeChunks: vi.fn().mockResolvedValue([]),
+}));
+
+vi.mock("@/lib/supabase/env", () => ({
+  getSupabaseUrl: vi.fn(() => "http://localhost:54321"),
+  getSupabaseAnonKey: vi.fn(() => "mock-anon-key"),
+  getSupabaseServiceRoleKey: vi.fn(() => "mock-service-role-key"),
+}));
+
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: vi.fn(() => ({
+    rpc: vi.fn().mockResolvedValue({ data: [], error: null }),
+  })),
 }));
 
 import { retrieveHelpContext } from "@/lib/help/retrieve-help-context";
