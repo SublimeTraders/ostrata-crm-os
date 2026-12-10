@@ -1,4 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/pilot/knowledge/retrieve", () => ({
+  retrieveKnowledgeChunks: vi.fn().mockResolvedValue([]),
+}));
 
 import { retrieveHelpContext } from "@/lib/help/retrieve-help-context";
 import { getHelpSectionByIdForLocale } from "@/lib/help/help-locale";
