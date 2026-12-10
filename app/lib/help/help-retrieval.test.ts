@@ -1,18 +1,21 @@
-import { describe, expect, it, vi, beforeAll } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+// Mock knowledge retrieval to return empty arrays immediately
 vi.mock("@/lib/pilot/knowledge/retrieve", () => ({
-  retrieveKnowledgeChunks: vi.fn().mockResolvedValue([]),
+  retrieveKnowledgeChunks: vi.fn(() => Promise.resolve([])),
 }));
 
+// Mock Supabase environment to avoid missing env var errors
 vi.mock("@/lib/supabase/env", () => ({
   getSupabaseUrl: vi.fn(() => "http://localhost:54321"),
   getSupabaseAnonKey: vi.fn(() => "mock-anon-key"),
   getSupabaseServiceRoleKey: vi.fn(() => "mock-service-role-key"),
 }));
 
+// Mock Supabase client to return empty results immediately
 vi.mock("@supabase/supabase-js", () => ({
   createClient: vi.fn(() => ({
-    rpc: vi.fn().mockResolvedValue({ data: [], error: null }),
+    rpc: vi.fn(() => Promise.resolve({ data: [], error: null })),
   })),
 }));
 
