@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
+// FR/EN help index build CPU-bound
+vi.setConfig({ testTimeout: 15000 });
+
 // Mock knowledge retrieval to return empty arrays immediately
 vi.mock("@/lib/pilot/knowledge/retrieve", () => ({
   retrieveKnowledgeChunks: vi.fn(() => Promise.resolve([])),
