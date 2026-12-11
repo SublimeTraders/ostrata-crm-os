@@ -2,7 +2,7 @@
  * Ostrata CRM OS stub — AI credit Stripe top-ups are not available.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type Stripe from "stripe";
+import type { StripeCheckoutSession, StripeCharge } from "@/lib/billing/stripe-types-stub";
 
 export {
   AI_TOPUP_MAX_CENTS,
@@ -37,7 +37,7 @@ export async function createAiCreditTopupSession(
 
 export async function applyAiCreditTopupFromSession(
   _supabase: SupabaseClient,
-  _session: Stripe.Checkout.Session,
+  _session: StripeCheckoutSession,
 ): Promise<{ applied: boolean }> {
   return { applied: false };
 }
@@ -54,7 +54,7 @@ export async function confirmAiCreditTopupSession(
 
 export async function applyAiCreditRefundForCharge(
   _supabase: SupabaseClient,
-  _charge: Stripe.Charge,
+  _charge: StripeCharge,
 ): Promise<{ applied: boolean }> {
   return { applied: false };
 }

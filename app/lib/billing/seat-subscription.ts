@@ -1,8 +1,8 @@
 /**
  * Ostrata CRM OS stub — seat Stripe subscriptions are not available.
  */
-import type Stripe from "stripe";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { StripeSubscription, StripeSubscriptionStatus } from "@/lib/billing/stripe-types-stub";
 
 import type { OrgBillingStatus } from "@/lib/billing/organization-billing";
 import type { BillingInterval } from "@/lib/billing/pricing";
@@ -82,7 +82,7 @@ export async function resumeSeatSubscription(
 }
 
 export function mapStripeSubscriptionStatus(
-  status: Stripe.Subscription.Status | string,
+  status: StripeSubscriptionStatus | string,
 ): OrgBillingStatus {
   switch (status) {
     case "trialing":
@@ -107,18 +107,20 @@ export function mapStripeSubscriptionStatus(
 }
 
 export function subscriptionInterval(
-  subscription: Stripe.Subscription,
+  subscription: StripeSubscription,
 ): BillingInterval | null {
-  const interval = subscription.items.data[0]?.price?.recurring?.interval as
-    | string
-    | undefined;
+  const price = subscription.items.data[0]?.price;
+  if (!price || typeof price === "string") {
+    return null;
+  }
+  const interval = price.recurring?.interval;
   if (interval === "month" || interval === "year") {
     return interval;
   }
   return null;
 }
 
-export function subscriptionQuantity(subscription: Stripe.Subscription): number {
+export function subscriptionQuantity(subscription: StripeSubscription): number {
   return subscription.items.data[0]?.quantity ?? 1;
 }
 

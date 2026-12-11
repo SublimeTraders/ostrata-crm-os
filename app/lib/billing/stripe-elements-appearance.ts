@@ -1,6 +1,5 @@
-import type { Appearance } from "@stripe/stripe-js";
-
 import type { OstrataTheme } from "@/components/theme/theme-provider";
+import type { StripeElementsAppearance } from "@/lib/billing/stripe-types-stub";
 
 /** Resolve a CSS custom property to a browser `rgb()`/`rgba()` string Stripe accepts. */
 function readCssColor(token: `--${string}`): string {
@@ -27,7 +26,7 @@ export type StripeElementsAppearanceVariant = "full" | "slim";
 export function buildStripeElementsAppearance(
   theme: OstrataTheme,
   variant: StripeElementsAppearanceVariant = "full",
-): Appearance {
+): StripeElementsAppearance {
   const surface2 = readCssColor("--surface-2");
   const surface1 = readCssColor("--surface-1");
   const surface0 = readCssColor("--surface-0");
