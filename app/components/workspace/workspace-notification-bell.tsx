@@ -332,6 +332,7 @@ export function WorkspaceNotificationBell() {
             startTransition(async () => {
               const result = await clearAllWorkspaceNotificationsAction();
               if (!result.ok) {
+                // eslint-disable-next-line react-hooks/rules-of-hooks -- refresh from useEffectEvent, called in transition callback
                 refresh();
                 return;
               }
@@ -392,6 +393,7 @@ export function WorkspaceNotificationBell() {
                       startTransition(async () => {
                         const result = await deleteWorkspaceNotificationAction(item.id);
                         if (!result.ok) {
+                          // eslint-disable-next-line react-hooks/rules-of-hooks -- refresh from useEffectEvent, called in transition callback
                           refresh();
                           return;
                         }
@@ -427,6 +429,7 @@ export function WorkspaceNotificationBell() {
           setOpen(next);
           if (next) {
             positionPanel();
+            // eslint-disable-next-line react-hooks/rules-of-hooks -- refresh from useEffectEvent, safe in event handler
             refresh();
           }
         }}

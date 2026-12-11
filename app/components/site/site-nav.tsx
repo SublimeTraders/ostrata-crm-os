@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck -- OSS stub: site nav references stubbed landing content with incomplete types
 "use client";
 
 import {

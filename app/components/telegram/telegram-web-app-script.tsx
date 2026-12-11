@@ -12,6 +12,7 @@ export function TelegramWebAppScript() {
   useServerInsertedHTML(() => {
     if (inserted.current) return null;
     inserted.current = true;
+    // eslint-disable-next-line @next/next/no-sync-scripts -- Telegram Web App SDK must load synchronously via useServerInsertedHTML
     return <script src={TELEGRAM_WEB_APP_SRC} />;
   });
 

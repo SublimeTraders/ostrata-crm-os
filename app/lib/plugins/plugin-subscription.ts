@@ -2,7 +2,7 @@
  * Ostrata CRM OS stub — plugin Stripe subscriptions are not available.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type Stripe from "stripe";
+import type { StripeSubscription } from "@/lib/billing/stripe-types-stub";
 
 export const PLUGIN_GRACE_PERIOD_DAYS = 7;
 
@@ -94,24 +94,7 @@ export async function cancelPluginSubscription(
 
 export async function applyPluginSubscription(
   _supabase: SupabaseClient,
-  _subscription:
-    | Stripe.Subscription
-    | {
-        id: string;
-        status: string;
-        items?: {
-          data: Array<{
-            id: string;
-            price?: string | { id?: string } | null;
-          }>;
-        };
-        metadata?: {
-          organization_id?: string;
-          plugin_id?: string;
-          plugin_version?: string;
-          subscribed_by?: string;
-        };
-      },
+  _subscription: StripeSubscription,
 ): Promise<void> {
   return;
 }

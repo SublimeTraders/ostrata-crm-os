@@ -32,6 +32,7 @@ export default async function Home() {
       <HomepageJsonLd locale={locale as "en" | "fr"} />
       <TelegramWebAppRedirect />
       <LandingHome
+        locale={locale as "en" | "fr"}
         signupEnabled={signupEnabled}
         freeSeatPoolSize={freeSeatPoolSize}
       />

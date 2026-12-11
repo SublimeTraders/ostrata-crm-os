@@ -242,9 +242,9 @@ export async function createOrganization(name: string): Promise<void> {
 
   const intent = await readBillingIntent();
   const next = await resolvePostCreateRedirect({
-    quantity: intent.quantity,
-    hasPromotionCode: Boolean(intent.promotionCode),
-    source: intent.source ?? "onboarding",
+    locale: await getAppLocale(),
+    organizationId: undefined,
+    hasPricingCart: Boolean(intent.promotionCode),
   });
   redirect(next);
 }

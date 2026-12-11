@@ -47,6 +47,29 @@ jobs:
         run: |
           npm ci
           npm test
+      - name: Type check
+        if: steps.app.outputs.present == 'true'
+        working-directory: app
+        env:
+          SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          SUPABASE_ANON_KEY: placeholder-anon-key
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
+          NEXT_PUBLIC_SITE_URL: https://localhost:3000
+        run: npx tsc --noEmit
+      - name: Build check
+        if: steps.app.outputs.present == 'true'
+        working-directory: app
+        env:
+          SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          SUPABASE_ANON_KEY: placeholder-anon-key
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
+          NEXT_PUBLIC_SITE_URL: https://localhost:3000
+          NODE_OPTIONS: '--max-old-space-size=4096'
+        run: npx next build
 
   migration-dry-run:
     name: Migration dry-run

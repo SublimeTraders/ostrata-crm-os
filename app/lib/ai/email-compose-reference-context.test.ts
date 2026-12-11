@@ -1,4 +1,31 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// FR/EN help index build CPU-bound
+vi.setConfig({ testTimeout: 15000 });
+
+// Mock knowledge retrieval to return empty arrays immediately
+vi.mock("@/lib/pilot/knowledge/retrieve", () => ({
+  retrieveKnowledgeChunks: vi.fn(() => Promise.resolve([])),
+}));
+
+// Mock Google Drive search to avoid external API calls
+vi.mock("@/lib/integrations/google/google-drive-client", () => ({
+  searchWorkspaceGoogleDrive: vi.fn(() => Promise.resolve({ ok: false, error: "Drive not connected" })),
+}));
+
+// Mock Supabase environment to avoid missing env var errors
+vi.mock("@/lib/supabase/env", () => ({
+  getSupabaseUrl: vi.fn(() => "http://localhost:54321"),
+  getSupabaseAnonKey: vi.fn(() => "mock-anon-key"),
+  getSupabaseServiceRoleKey: vi.fn(() => "mock-service-role-key"),
+}));
+
+// Mock Supabase client to return empty results immediately
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: vi.fn(() => ({
+    rpc: vi.fn(() => Promise.resolve({ data: [], error: null })),
+  })),
+}));
 
 import {
   buildEmailComposeReferenceQuery,

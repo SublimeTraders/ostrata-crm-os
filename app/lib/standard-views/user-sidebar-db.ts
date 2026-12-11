@@ -153,7 +153,7 @@ export async function ensureUserStandardViewSidebar(
   }
 
   let categories = existingCats.data;
-  let items = existingItems.data;
+  const items = existingItems.data;
   const categoryIdByOrgId = new Map<string, string>();
 
   if (categories.length === 0 && items.length === 0 && orgCats.data.length > 0) {
