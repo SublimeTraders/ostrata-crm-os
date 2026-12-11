@@ -40,7 +40,7 @@
     "@modelcontextprotocol/sdk": "^1.12.1",
     "@napi-rs/canvas": "^1.0.1",
     "@radix-ui/react-select": "^2.1.6",
-    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-slot": "^1.5.3",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.8",
     "@tiptap/extension-image": "^3.31.3",
