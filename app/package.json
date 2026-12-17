@@ -70,7 +70,7 @@
     "react-dom": "19.2.4",
     "recharts": "^2.15.0",
     "server-only": "^0.0.1",
-    "tailwind-merge": "^3.4.0",
+    "tailwind-merge": "^3.7.3",
     "undici": "^7.27.2",
     "xlsx": "^0.18.5",
     "zod": "^3.25.76"
